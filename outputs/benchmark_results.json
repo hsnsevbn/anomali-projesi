@@ -1,0 +1,119 @@
+{
+  "row_count": 100000,
+  "repeats": 3,
+  "storage_footprint_mb": {
+    "relational_3nf_total_with_indexes_mb": 32.62,
+    "relational_3nf_heap_only_mb": 28.29,
+    "jsonb_total_mb": 132.43,
+    "jsonb_heap_only_mb": 130.21,
+    "jsonb_vs_relational_size_ratio": 4.06
+  },
+  "full_fetch_dataframe": {
+    "relational_runs_ms": [
+      836.72,
+      811.73,
+      800.82
+    ],
+    "relational_mean_ms": 816.42,
+    "jsonb_runs_ms": [
+      1626.45,
+      1654.31,
+      1455.2
+    ],
+    "jsonb_mean_ms": 1578.65,
+    "relational_speedup_factor": 1.93
+  },
+  "filtered_query_comparison": {
+    "relational_indexed": {
+      "execution_time_ms": 12.119,
+      "planning_time_ms": 0.756,
+      "actual_rows": 1000,
+      "shared_hit_blocks": 3536,
+      "shared_read_blocks": 27,
+      "plan_nodes": [
+        "Hash Join",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan (idx_logs_target)",
+        "Hash",
+        "Seq Scan"
+      ]
+    },
+    "jsonb_document_scan": {
+      "execution_time_ms": 18.192,
+      "planning_time_ms": 0.06,
+      "actual_rows": 1000,
+      "shared_hit_blocks": 12472,
+      "shared_read_blocks": 4195,
+      "plan_nodes": [
+        "Gather",
+        "Seq Scan"
+      ]
+    },
+    "relational_speedup_factor": 1.5
+  },
+  "explain_analyze": {
+    "top_anomalies_join": {
+      "with_index": {
+        "execution_time_ms": 0.521,
+        "planning_time_ms": 0.38,
+        "actual_rows": 50,
+        "shared_hit_blocks": 105,
+        "shared_read_blocks": 58,
+        "plan_nodes": [
+          "Limit",
+          "Nested Loop",
+          "Nested Loop",
+          "Index Scan (idx_predictions_score_desc)",
+          "Index Scan (raw_telemetry_logs_pkey)",
+          "Memoize",
+          "Index Scan (server_profiles_pkey)"
+        ]
+      },
+      "without_index": {
+        "execution_time_ms": 18.659,
+        "planning_time_ms": 0.118,
+        "actual_rows": 50,
+        "shared_hit_blocks": 3552,
+        "shared_read_blocks": 239,
+        "plan_nodes": [
+          "Limit",
+          "Sort",
+          "Hash Join",
+          "Hash Join",
+          "Seq Scan",
+          "Hash",
+          "Seq Scan",
+          "Hash",
+          "Seq Scan"
+        ]
+      },
+      "index_speedup_factor": 35.81
+    },
+    "profile_anomaly_filter": {
+      "with_index": {
+        "execution_time_ms": 5.701,
+        "planning_time_ms": 0.052,
+        "actual_rows": 9576,
+        "shared_hit_blocks": 3372,
+        "shared_read_blocks": 13,
+        "plan_nodes": [
+          "Bitmap Heap Scan",
+          "BitmapAnd",
+          "Bitmap Index Scan (idx_logs_target)",
+          "Bitmap Index Scan (idx_logs_profile_id)"
+        ]
+      },
+      "without_index": {
+        "execution_time_ms": 11.492,
+        "planning_time_ms": 0.032,
+        "actual_rows": 9576,
+        "shared_hit_blocks": 3620,
+        "shared_read_blocks": 0,
+        "plan_nodes": [
+          "Seq Scan"
+        ]
+      },
+      "index_speedup_factor": 2.02
+    }
+  }
+}

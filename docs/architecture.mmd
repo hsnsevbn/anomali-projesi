@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph SRC["1. Veri Kaynagi (Yerel Dosya)"]
+        CSV["green_ai_datacenter.csv\n100.000 Satir | 35 Sutun"]
+    end
+
+    subgraph ETL["2. Tek Seferlik ETL"]
+        INGEST["src/ingest_to_db.py\nPandas + psycopg2 COPY"]
+    end
+
+    subgraph DOCKER["3. Docker Ortami (docker-compose.yml)"]
+        subgraph PG["anomali_postgres (PostgreSQL 16 | TCP/5432)"]
+            T1[("server_profiles\n120 Profil (3NF)")]
+            T2[("raw_telemetry_logs\n100.000 Satir + B-Tree")]
+            T3[("model_runs\n3 Model Metrikleri")]
+            T4[("anomaly_predictions\n20.000 Test Tahmini")]
+            T1 --- T2
+            T2 --- T4
+            T3 --- T4
+        end
+        PGADMIN["anomali_pgadmin (pgAdmin 4)\nHTTP/5050"]
+        PGADMIN <-->|"Docker Bridge / TCP:5432"| PG
+    end
+
+    subgraph ML["4. Iki Yonlu Python ML & Benchmark Katmani"]
+        TRAIN["src/train_predict.py\nStandardScaler + OneHotEncoder\nRF | LogReg | IsolationForest"]
+        BENCH["src/benchmark_storage.py\n3NF vs JSONB & EXPLAIN ANALYZE"]
+    end
+
+    subgraph UI["5. Sunum & Izleme Katmani"]
+        DASH["src/dashboard.py (Streamlit)\nHTTP/8501"]
+        OUT["outputs/*.png & *.json\nGrafikler ve Benchmark"]
+    end
+
+    CSV -->|"Tek Seferlik Okuma"| INGEST
+    INGEST -->|"COPY FROM STDIN (TCP/5432)"| PG
+    PG -->|"SQL SELECT + JOIN (TCP/5432)"| TRAIN
+    TRAIN -->|"INSERT model_runs & COPY predictions (TCP/5432)"| PG
+    TRAIN -->|"Grafik & Metrik"| OUT
+    PG <-->|"EXPLAIN ANALYZE / JSONB Testi (TCP/5432)"| BENCH
+    BENCH -->|"benchmark_results.json"| OUT
+    PG -->|"Salt-Okunur SQL JOIN (TCP/5432)"| DASH
+    OUT -->|"Gorseller"| DASH

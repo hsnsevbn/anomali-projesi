@@ -1,0 +1,23 @@
+# Python sanal ortam ve onbellek
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# macOS sistem dosyalari
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Ham veri seti ve yardimci Kaggle dosyalari
+data/
+
+# Kisisel taslak ve calisma notlari
+docs/MULAKAT_REHBERI.md
+docs/medium_yazisi.md
+docs/PROJE_RAPORU_TASLAK.md
+
+# Ortam degiskenleri ve loglar
+.env
+*.log

@@ -1,0 +1,130 @@
+{
+  "total_rows_fetched": 100000,
+  "sql_fetch_ms": 780.12,
+  "preprocessing_ms": 300.82,
+  "predictions_write_ms": 297.99,
+  "feature_count_encoded": 48,
+  "best_model": "RandomForestClassifier",
+  "best_run_id": 1,
+  "models": [
+    {
+      "accuracy": 0.9918,
+      "precision_score": 0.9576421800947867,
+      "recall_score": 0.9935464044253227,
+      "f1_score": 0.97526395173454,
+      "roc_auc": 0.9997454464627905,
+      "true_negatives": 16603,
+      "false_positives": 143,
+      "false_negatives": 21,
+      "true_positives": 3233,
+      "model_name": "RandomForestClassifier",
+      "model_type": "Supervised",
+      "train_size": 80000,
+      "test_size": 20000,
+      "sql_fetch_ms": 780.12,
+      "train_time_ms": 2244.01,
+      "is_best_model": true,
+      "run_id": 1
+    },
+    {
+      "accuracy": 0.9891,
+      "precision_score": 0.9379688401615696,
+      "recall_score": 0.9990780577750461,
+      "f1_score": 0.9675595238095238,
+      "roc_auc": 0.9997356467663826,
+      "true_negatives": 16531,
+      "false_positives": 215,
+      "false_negatives": 3,
+      "true_positives": 3251,
+      "model_name": "LogisticRegression",
+      "model_type": "Supervised",
+      "train_size": 80000,
+      "test_size": 20000,
+      "sql_fetch_ms": 780.12,
+      "train_time_ms": 397.85,
+      "is_best_model": false,
+      "run_id": 2
+    },
+    {
+      "accuracy": 0.7334,
+      "precision_score": 0.18438639125151884,
+      "recall_score": 0.186539643515673,
+      "f1_score": 0.18545676749159792,
+      "roc_auc": 0.45847290560117615,
+      "true_negatives": 14061,
+      "false_positives": 2685,
+      "false_negatives": 2647,
+      "true_positives": 607,
+      "model_name": "IsolationForest",
+      "model_type": "Unsupervised",
+      "train_size": 80000,
+      "test_size": 20000,
+      "sql_fetch_ms": 780.12,
+      "train_time_ms": 505.34,
+      "is_best_model": false,
+      "run_id": 3
+    }
+  ],
+  "top_15_features": [
+    {
+      "feature": "power_supply_efficiency",
+      "importance": 0.16365704246466303
+    },
+    {
+      "feature": "ups_battery_health",
+      "importance": 0.15609714659676466
+    },
+    {
+      "feature": "server_age_years",
+      "importance": 0.14156156326394248
+    },
+    {
+      "feature": "exhaust_temperature_c",
+      "importance": 0.1304254774643399
+    },
+    {
+      "feature": "cooling_efficiency",
+      "importance": 0.09500282439214584
+    },
+    {
+      "feature": "pue",
+      "importance": 0.0641966601552536
+    },
+    {
+      "feature": "inlet_temperature_c",
+      "importance": 0.04397743070642005
+    },
+    {
+      "feature": "fan_speed_rpm",
+      "importance": 0.03291167056445199
+    },
+    {
+      "feature": "carbon_emission_kg",
+      "importance": 0.027395305658318457
+    },
+    {
+      "feature": "airflow_cfm",
+      "importance": 0.022238766273173654
+    },
+    {
+      "feature": "datacenter_region_APAC",
+      "importance": 0.013182490519212818
+    },
+    {
+      "feature": "humidity_percentage",
+      "importance": 0.012600279080407915
+    },
+    {
+      "feature": "compute_cost_usd",
+      "importance": 0.01037027446778811
+    },
+    {
+      "feature": "power_consumption_kw",
+      "importance": 0.009584624567527773
+    },
+    {
+      "feature": "renewable_energy_ratio",
+      "importance": 0.008944129705141707
+    }
+  ]
+}
